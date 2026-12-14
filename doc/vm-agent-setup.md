@@ -8,12 +8,18 @@ La demo no requiere Defender for Endpoint. Sin embargo, **no se debe presentar l
 
 La descripción del escenario está en [Foundry](foundry.md); la configuración de adquisición y TLS está en [Configurar GSA](gsa.md) y [Activar TLS inspection](tls-inspection.md).
 
+## Preparar el entorno
+
+Desplegar una VM Windows 11 y unirla a Microsoft Entra, o utilizar una VM unida de forma híbrida, para el usuario piloto. Instalar el cliente de Global Secure Access, disponible en el centro de administración de Microsoft Entra en **Global Secure Access > Connect > Client download**.
+
+Instalar también [Python para Windows](https://www.python.org/downloads/windows/), [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) y [Claude Desktop](https://claude.com/download). GitHub Copilot CLI y Claude Desktop complementan el escenario; no son necesarios para ejecutar los scripts Python. [GitHub CLI](https://cli.github.com/) es una herramienta distinta que puede utilizarse para obtener el repositorio.
+
 ## Prerrequisitos
 
 - VM Windows 11 unida o híbrida a Microsoft Entra, conectada al tenant y al usuario piloto.
 - Cliente GSA instalado y conectado con el perfil Internet Access aplicado, si la VM se usará para recopilar registros.
 - Python 3.10 o posterior. El script utiliza solo la biblioteca estándar y no necesita instalar paquetes Python.
-- Acceso autenticado al repositorio privado desde la VM, o una copia aprobada que contenga `demo/agent.py`.
+- Acceso al repositorio desde la VM, o una copia aprobada que contenga `demo/agent.py`.
 - Recurso Azure OpenAI accesible desde la VM, modelo **GPT-4o** desplegado, endpoint y clave de prueba.
 - Cuota disponible y autorización para utilizar el despliegue. Comprobar el coste estimado según la configuración del recurso.
 
@@ -26,7 +32,7 @@ La descripción del escenario está en [Foundry](foundry.md); la configuración 
    py -3 --version
    ```
 
-   Debe informar Python 3.10 o posterior. Si `py` no está disponible, instalar una versión compatible desde [python.org](https://www.python.org/downloads/windows/) y volver a comprobar la versión.
+   Debe informar Python 3.10 o posterior.
 
 3. Obtener una copia del repositorio mediante un método autenticado aprobado. Si Git y GitHub CLI ya están instalados y autenticados:
 

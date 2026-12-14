@@ -28,6 +28,7 @@
           <div class="eyebrow"><span class="pulse"></span> GUÍA PRÁCTICA <span class="divider">/</span> MICROSOFT ENTRA</div>
           <h1>Del tráfico<br>al <em>agente.</em></h1>
           <p class="hero-description">Una demostración práctica para observar tráfico generado por un agente de IA y analizarlo con Global Secure Access.</p>
+          <div class="callout"><span class="callout-icon" aria-hidden="true">✳</span><p>Para la creación de este contenido me ha ayudado un Agente de IA, sin él habría sido imposible entrar en detalle. Espero que se entienda bien y que te guste la demo. El video que adjunto es un resumen de todo lo que aquí se cuenta</p></div>
           <div class="hero-actions">
             <a class="button button-primary" href="#preparacion">Explorar la demo <span aria-hidden="true">↘</span></a>
             <a class="text-link" href="#video">Vídeo de la demo <span aria-hidden="true">→</span></a>
@@ -66,20 +67,22 @@
         <section id="panorama" class="article-section intro">
           <div class="section-kicker"><span>01 / EL ESCENARIO</span><span>THE BIG PICTURE</span></div>
           <h2>¿Qué ocurre<br><em>en la red?</em></h2>
-          <p class="lead">Un agente puede ejecutar tareas y conectarse a modelos o herramientas externas. La pregunta para seguridad es simple: <strong>¿quién lo ejecutó y adónde se conectó?</strong></p>
-          <p>AI agent discovery analiza el tráfico adquirido por Global Secure Access y puede mostrar actividad agéntica no clasificada. Esta demo utiliza un agente personalizado que llama a un modelo de Microsoft Foundry y se centra en el tráfico de red, sin requerir licencia de Microsoft Defender for Endpoint.</p>
-          <p>Para reproducir el escenario se necesita un entorno de prueba con la VM y los agentes preparados. El artículo describe también esa preparación; el vídeo se centrará en la configuración de GSA y la investigación de la actividad detectada.</p>
-          <div class="callout"><span class="callout-icon">!</span><p><strong>Funcionalidad en preview.</strong> La detección del agente personalizado depende del comportamiento observado y no está garantizada. Una respuesta del modelo no demuestra que GSA haya adquirido, inspeccionado o clasificado el tráfico.</p></div>
+          <p class="lead">En el mundo actual, un usuario puede crear un agente que ejecuta tareas y se conecta a modelos o herramientas externas. Desde el punto de vista de seguridad, la pregunta es simple: <strong>¿quién lo ejecutó y adónde se conectó?</strong></p>
+          <p>Aquí entra en juego <strong>Azure Entra, Global Secure Access (GSA) y AI agent discovery</strong>:<br>
+          <strong>AI agent discovery</strong> analiza el tráfico adquirido por Global Secure Access mostrando la actividad agéntica no clasificada.<br><br>
+          Para demostrar su funcionamiento os he preparado un laboratorio controlado. Este laboratorio utiliza un agente personalizado que llama a un modelo de Microsoft Foundry y se centra en el tráfico de red.</p>
+          <p>Para reproducir el escenario desplegaremos una VM con Windows 11 donde desplegaremos el agente de demostración e instalaremos otros agentes de IA como son GitHub Copilot o Claude para ver como GSA realiza el descuburimiento. El artículo describe como desplegar GSA y que requisitos tiene, adicionalmente os he preparado un vídeo donde os muestro la investigación de la actividad detectada.</p>
+          <div class="callout"><span class="callout-icon">!</span><p><strong>Funcionalidad en preview.</strong> La detección del agente personalizado esta en Preview por lo que no siempre detecta al agente. Lanzaremos un prompt que debe de reflejarse en el inventario de GSA, pero no hay garantía de que esto ocurra. Una respuesta del modelo no demuestra que GSA haya adquirido, inspeccionado o clasificado el tráfico.</p></div>
           <div class="concept-grid">
-            <div><span class="concept-number">01</span><h3>Generar</h3><p>Un agente local crea actividad con datos sintéticos.</p></div>
-            <div><span class="concept-number">02</span><h3>Observar</h3><p>GSA adquiere e inspecciona el tráfico elegible del piloto.</p></div>
-            <div><span class="concept-number">03</span><h3>Investigar</h3><p>El inventario permite correlacionar agente, usuario, dispositivo y destino.</p></div>
+            <div><div class="concept-header"><span class="concept-icon" aria-hidden="true">⌘</span><span class="concept-number">01</span></div><h3>Generar</h3><p>Un agente local crea actividad con datos sintéticos.</p></div>
+            <div><div class="concept-header"><span class="concept-icon" aria-hidden="true">✳</span><span class="concept-number">02</span></div><h3>Observar</h3><p>GSA adquiere e inspecciona el tráfico elegible del piloto.</p></div>
+            <div><div class="concept-header"><span class="concept-icon" aria-hidden="true">◎</span><span class="concept-number">03</span></div><h3>Investigar</h3><p>El inventario permite correlacionar agente, usuario, dispositivo y destino.</p></div>
           </div>
         </section>
 
         <section id="requisitos" class="article-section">
           <div class="section-kicker"><span>02 / CHECKLIST</span><span>ANTES DE EMPEZAR</span></div>
-          <h2>Preparación del <em>entorno.</em></h2>
+          <h2>Antes de <em>empezar.</em></h2>
           <p>La demo requiere un tenant y un usuario de prueba, sin datos reales. La identificación por tipo de agente local y el inventario de Defender requieren una licencia y prerrequisitos adicionales de Defender for Endpoint; no forman parte de este recorrido.</p>
           <div class="check-list">
             <div><span>01</span><p><strong>Licencias y roles.</strong> Microsoft Entra Internet Access y Entra ID P1/P2 para el usuario piloto; Global Secure Access Administrator para configurar y al menos Global Secure Access Log Reader para consultar el inventario.</p></div>
@@ -92,10 +95,22 @@
 
         <section id="preparacion" class="article-section">
           <div class="section-kicker"><span>03 / CONFIGURACIÓN</span><span>LABORATORIO PILOTO</span></div>
-          <h2>Un camino de red<br><em>visible.</em></h2>
-          <div class="step"><div class="step-num">01</div><div><h3>Delimitar el piloto</h3><p>Se crea o selecciona un grupo con el usuario de prueba. En el centro de administración de Entra, se habilita <strong>Global Secure Access → Connect → Traffic forwarding → Internet Access profile</strong> y se asigna el grupo según la configuración del tenant. El cliente se instala desde <strong>Connect → Client download</strong> y se comprueba su conexión con el usuario piloto.</p><p>Es importante revisar las reglas existentes de adquisición y bypass. El perfil predeterminado adquiere tráfico web TCP 80/443 sujeto a excepciones; el tráfico Microsoft puede seguir otro perfil. Las reglas globales y los perfiles existentes no deben modificarse sin evaluar el impacto.</p></div></div>
-          <div class="step"><div class="step-num">02</div><div><h3>Activar la inspección TLS de forma controlada</h3><p>Se crea y activa un certificado administrado por Microsoft, se conserva la raíz y se configura una política TLS sin necesidad de crear reglas de bypass para la demo. La política se vincula a un perfil de seguridad nuevo asignado mediante acceso condicional solo al grupo piloto.</p><p>La raíz se instala en la VM y se verifica en un sitio no Microsoft. La guía detallada de <a href="doc/tls-inspection.md">activación de TLS inspection</a> incluye los pasos y la reversión. No se debe desactivar la validación TLS. La aplicación de acceso condicional puede tardar hasta una hora.</p></div></div>
-          <div class="step"><div class="step-num">03</div><div><h3>Comprobar el destino</h3><p>Tras generar una solicitud inocua, se busca el FQDN, usuario y ventana temporal en <strong>Global Secure Access → Monitor → Traffic logs</strong>. Es necesario comprobar por separado que se adquirió el tráfico y que la inspección TLS se aplica al destino concreto. El bypass de tráfico Microsoft o el anclaje de certificados pueden impedirlo, aunque Foundry responda correctamente.</p><p>Si el tráfico de Foundry no pasa por Internet Access o no se inspecciona, no puede darse por válida su detección en este recorrido. En ese caso deben revisarse las reglas y limitaciones oficiales. Un destino remoto alternativo compatible requeriría adaptar el agente y validar su ruta.</p></div></div>
+          <h2>Preparación del <em>entorno</em></h2>
+          <p>Prepara un piloto de Global Secure Access, una VM Windows 11 y un modelo en Microsoft Foundry. Después, configura la inspección TLS y, opcionalmente, una política de protección de prompts. Las guías complementarias amplían cada parte del recorrido.</p>
+          <div class="step"><div class="step-num">01</div><div><h3>Configuración inicial de GSA</h3><p>En el centro de administración de Microsoft Entra, habilitar <strong>Global Secure Access → Connect → Traffic forwarding → Internet Access profile</strong> y asignarlo al grupo piloto. Revisar las reglas de adquisición y bypass existentes sin modificar configuraciones compartidas sin evaluar su impacto.</p><p>Consultar la <a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/gsa.md">guía complementaria de configuración de GSA</a>.</p></div></div>
+          <div class="step"><div class="step-num">02</div><div><h3>Desplegar y preparar la VM</h3><p>Desplegar una VM Windows 11 unida o híbrida a Microsoft Entra para el usuario piloto. Instalar el cliente de Global Secure Access, disponible en <strong>Global Secure Access → Connect → Client download</strong> del centro de administración de Entra.</p><p>Instalar también <a href="https://www.python.org/downloads/windows/">Python</a>, <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli">GitHub Copilot CLI</a> y <a href="https://claude.com/download">Claude Desktop</a>. Las dos herramientas de IA complementan el escenario; el agente Python se ejecuta localmente en la VM. <a href="https://cli.github.com/">GitHub CLI</a> es una herramienta distinta que puede utilizarse para obtener el repositorio.</p><p>Consultar la <a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/vm-agent-setup.md">guía complementaria para preparar la VM y el agente</a>.</p></div></div>
+          <div class="step"><div class="step-num">03</div><div><h3>Publicar un modelo en Foundry</h3><p>Crear o seleccionar un recurso de Microsoft Foundry y desplegar <strong>GPT-4o</strong>. Anotar el endpoint y el nombre del despliegue, y obtener una clave de prueba conforme a las normas de la organización. El agente Python utiliza este modelo; no es necesario crear un agente alojado en Foundry.</p><p>Consultar la <a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/foundry.md#preparar-el-modelo">guía complementaria para preparar el modelo en Foundry</a>.</p></div></div>
+          <div class="step"><div class="step-num">04</div><div><h3>Configurar la inspección TLS</h3><p>Crear y activar un certificado de inspección o utilizar uno existente, y configurar una política TLS con acción predeterminada <strong>Inspect</strong>. Para un recurso en <code>services.ai.azure.com</code>, añadir una regla <strong>Inspect</strong> para <code>*.services.ai.azure.com</code> o, si no se admite el comodín, para el FQDN exacto del recurso. Si el recurso usa otro dominio admitido, utilizar su FQDN. Vincular la política a un perfil de seguridad asignado al grupo piloto mediante acceso condicional e instalar el certificado raíz de confianza en la VM.</p><p>Conservar las exclusiones existentes y no modificar certificados compartidos sin evaluar su uso. La regla no garantiza la inspección si el tráfico queda fuera de Internet Access o está sujeto a un bypass. Consultar la <a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/tls-inspection.md">guía complementaria de inspección TLS</a> para la configuración y reversión.</p></div></div>
+          <div class="step"><div class="step-num">05</div><div><h3>Configurar una prompt policy</h3><p>Opcionalmente, crear una política de <strong>Prompt Injection Protection</strong> y vincularla al mismo perfil de seguridad del piloto. Para el agente de la demo, configurar un esquema personalizado con la URL de Chat Completions del recurso Foundry y una ruta JSON que identifique el contenido. Esta protección es independiente de AI agent discovery.</p><p>La ruta propuesta en la guía es un punto de partida no validado y solo corresponde al primer mensaje del usuario. Consultar la <a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/prompt-policy.md">guía complementaria de prompt policy</a> para conocer sus limitaciones en conversaciones de varios turnos.</p></div></div>
+          <h3>Guías complementarias</h3>
+          <ul>
+            <li><a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/gsa.md">Configurar GSA</a>: perfil de Internet Access y adquisición.</li>
+            <li><a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/vm-agent-setup.md">Preparar la VM y el agente</a>: configuración del entorno y del agente Python.</li>
+            <li><a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/foundry.md">Preparar Microsoft Foundry</a>: recurso y despliegue del modelo para el agente local.</li>
+            <li><a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/tls-inspection.md">Activar TLS inspection</a>: certificado, política, asignación al piloto y reversión.</li>
+            <li><a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/prompt-policy.md">Configurar una prompt policy</a>: protección opcional, independiente de AI agent discovery.</li>
+          </ul>
+          <p>Las guías se abren en GitHub y pueden requerir acceso al repositorio.</p>
           <div class="callout dark-callout"><span class="callout-icon">↗</span><p><strong>Privacidad primero.</strong> TLS puede permitir la inspección de contenido. El laboratorio debe conservar las exclusiones de privacidad, usar solo información ficticia y documentar los cambios para poder revertirlos. Las evidencias no deben exponer identificadores, claves ni contenido sensible.</p></div>
         </section>
 
@@ -113,7 +128,7 @@
             <p>El <a href="demo/agent.py">agente incluido</a> se ejecuta en la VM. Envía al modelo una petición sintética, procesa una única llamada a una función local de datos ficticios y solicita un resumen. No utiliza un servidor MCP ni modifica recursos.</p>
             <ol>
               <li>Preparar la VM, el recurso Foundry y un modelo compatible con Chat Completions y llamadas a funciones.</li>
-              <li>Seguir la <a href="doc/vm-agent-setup.md">guía paso a paso para configurar el agente en la VM</a>.</li>
+              <li>Seguir la <a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/vm-agent-setup.md">guía paso a paso para configurar el agente en la VM</a>.</li>
             </ol>
             <p>El agente incluido usa únicamente datos sintéticos y una función local. Cada ejecución puede consumir cuota de Foundry. Las llamadas HTTPS solo son visibles en GSA si la ruta, las reglas de adquisición y el destino permiten adquirirlas.</p>
           </div>
@@ -123,10 +138,10 @@
           <div class="section-kicker"><span>05 / INVESTIGACIÓN</span><span>EN EL PORTAL</span></div>
           <h2>Investigar el <em>rastro.</em></h2>
           <p>La evidencia principal está en <strong>Global Secure Access → Monitor → Traffic logs</strong>: filtrando por el usuario piloto, la hora y el FQDN se puede comprobar si se adquirió la conexión. Sin Defender no se pretende identificar el agente local por tipo.</p>
-          <div class="investigation-grid">
-            <div><span>01</span><h3>Tráfico</h3><p>Revisar el FQDN, la hora, el usuario piloto y el resultado de la transacción en Traffic logs.</p></div>
-            <div><span>02</span><h3>Contexto</h3><p>En Users, Devices y Destinations se pueden contrastar el usuario, el dispositivo piloto y los FQDN observados.</p></div>
-            <div><span>03</span><h3>Clasificación opcional</h3><p>Si aparece tráfico agéntico no clasificado en AI agent discovery, tratarlo como señal de preview no garantizada.</p></div>
+          <div class="concept-grid">
+            <div><div class="concept-header"><span class="concept-icon" aria-hidden="true">↗</span><span class="concept-number">01</span></div><h3>Tráfico</h3><p>Revisar el FQDN, la hora, el usuario piloto y el resultado de la transacción en Traffic logs.</p></div>
+            <div><div class="concept-header"><span class="concept-icon" aria-hidden="true">⌘</span><span class="concept-number">02</span></div><h3>Contexto</h3><p>En Users, Devices y Destinations se pueden contrastar el usuario, el dispositivo piloto y los FQDN observados.</p></div>
+            <div><div class="concept-header"><span class="concept-icon" aria-hidden="true">◎</span><span class="concept-number">03</span></div><h3>Clasificación opcional</h3><p>Si aparece tráfico agéntico no clasificado en AI agent discovery, tratarlo como señal de preview no garantizada.</p></div>
           </div>
           <p>La vista de AI agent discovery depende de la disponibilidad de la preview. Los requisitos de Defender aplican a la identificación de tipos locales conocidos; no deben confundirse con la evidencia de adquisición de tráfico en los registros de GSA.</p>
           <div class="quote"><span>“</span><p>La evidencia es más fuerte cuando coinciden la actividad generada, la ruta de red y el inventario.</p></div>
@@ -146,7 +161,8 @@
         <section id="limpieza" class="article-section">
           <div class="section-kicker"><span>07 / CIERRE</span><span>LIMPIEZA DEL ENTORNO</span></div>
           <h2>Una salida<br><em>limpia.</em></h2>
-          <p>Al terminar, se eliminan las variables y credenciales de la sesión, se detienen los agentes y se retiran los recursos de Foundry creados exclusivamente para la demo que ya no se necesiten. Solo deben desasignarse o eliminarse los objetos piloto creados para la prueba: directiva de acceso condicional, perfil, política y confianza de certificado. Antes de retirar un certificado administrado o compartido, deben revisarse sus dependencias. Las configuraciones preexistentes y las licencias de otros usuarios deben mantenerse intactas.</p>
+          <p>Para terminar, elimina el usuario de pruebas, el modelo desplegado en Foundry y su proyecto, y el perfil del usuario en la VM o la VM completa. Desactiva GSA si se habilitó exclusivamente para la demo; si es compartido, retira únicamente las asignaciones y políticas creadas para el piloto.</p>
+          <p>Elimina solo recursos creados para la demo y que ya no sean necesarios. Antes de retirar un certificado o una configuración compartida, revisa sus dependencias para no afectar a otros usuarios.</p>
         </section>
 
         <section id="video" class="video-section">
@@ -159,8 +175,8 @@
           <h2>Para ir más <em>lejos.</em></h2>
           <p>La preview y sus requisitos pueden cambiar. Las referencias oficiales recogen la información vigente para configurar el entorno.</p>
           <a href="https://learn.microsoft.com/en-us/entra/global-secure-access/concept-ai-agent-discovery">AI agent discovery en Global Secure Access <span>↗</span></a>
-          <a href="doc/vm-agent-setup.md">Configurar el agente en la VM <span>↗</span></a>
-          <a href="doc/tls-inspection.md">Activar TLS inspection paso a paso <span>↗</span></a>
+          <a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/vm-agent-setup.md">Configurar el agente en la VM <span>↗</span></a>
+          <a href="https://github.com/jorgeperona/GSA-AI-AgentDiscoverty/blob/main/doc/tls-inspection.md">Activar TLS inspection paso a paso <span>↗</span></a>
           <a href="https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-install-windows-client">Instalar el cliente GSA para Windows <span>↗</span></a>
           <a href="https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-manage-internet-access-profile">Perfil de Internet Access y reglas de tráfico <span>↗</span></a>
           <a href="https://learn.microsoft.com/en-us/entra/global-secure-access/tutorial-internet-access-tls-inspection">Tutorial de inspección TLS <span>↗</span></a>
