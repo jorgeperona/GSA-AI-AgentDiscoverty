@@ -2,7 +2,7 @@
 
 La demo ejecuta un agente local personalizado desde una VM Windows. El agente utiliza el modelo **GPT-4o** de Azure OpenAI en Microsoft Foundry para generar actividad de red que GSA puede registrar si adquiere el tráfico. La inspección TLS se comprueba por separado. La demo de visibilidad de red no requiere una licencia de Microsoft Defender for Endpoint.
 
-El [README](../README.md) describe la demo. Para preparar y ejecutar el agente, seguir [Configurar el agente en la VM paso a paso](vm-agent-setup.md). La [guía de GSA](gsa.md) y la [guía TLS](tls-inspection.md) cubren la red y la inspección. El [artículo web](../index.html) presenta el recorrido para quienes quieran reproducirlo.
+El [README](../README.md) describe la demo. Para preparar y ejecutar el agente, seguir [Configurar el agente en la VM paso a paso](vm-agent-setup.md). La [guía de GSA](gsa.md) y la [guía TLS](tls-inspection.md) cubren la red y la inspección. El [artículo web](https://jorgeperona.github.io/GSA-AI-AgentDiscoverty/#preparacion) resume la preparación del entorno.
 
 ## Qué hace el agente
 

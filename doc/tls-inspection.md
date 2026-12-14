@@ -2,7 +2,7 @@
 
 Esta guía activa la inspección TLS de Global Secure Access (GSA) para un grupo piloto y verifica la confianza del certificado en una VM Windows 11. Se puede seguir sin licencia de Microsoft Defender for Endpoint; la licencia no es requisito para inspeccionar tráfico de Internet Access.
 
-La inspección TLS descifra y vuelve a cifrar tráfico elegible y puede exponer contenido. Se debe limitar a un entorno de prueba, conservar las exclusiones y revisar la política de privacidad de la organización. Para el contexto y la verificación de tráfico, consultar [Configurar GSA](gsa.md) y [Configurar el agente en la VM](vm-agent-setup.md).
+La inspección TLS descifra y vuelve a cifrar tráfico elegible y puede exponer contenido. Se debe limitar a un entorno de prueba, conservar las exclusiones y revisar la política de privacidad de la organización. El [artículo web](https://jorgeperona.github.io/GSA-AI-AgentDiscoverty/#preparacion) resume la preparación del entorno. Para el contexto y la verificación de tráfico, consultar [Configurar GSA](gsa.md) y [Configurar el agente en la VM](vm-agent-setup.md).
 
 ## Prerrequisitos
 
