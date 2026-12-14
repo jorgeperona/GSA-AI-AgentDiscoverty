@@ -39,17 +39,21 @@ def configuration(environ):
     host = (parsed.hostname or "").lower()
     if (
         parsed.scheme != "https"
-        or not host.endswith(".openai.azure.com")
+        or not host.endswith((".openai.azure.com", ".services.ai.azure.com"))
         or parsed.username
         or parsed.password
         or parsed.port not in (None, 443)
-        or parsed.path not in ("", "/")
+        or parsed.path not in (
+            "", "/", "/openai/v1", "/openai/v1/",
+            "/openai/v1/responses", "/openai/v1/chat/completions",
+        )
         or parsed.query
         or parsed.fragment
     ):
         raise ValueError(
-            "AZURE_OPENAI_ENDPOINT debe ser la URL HTTPS raíz de un recurso "
-            "*.openai.azure.com, sin ruta ni parámetros."
+            "AZURE_OPENAI_ENDPOINT debe ser un endpoint HTTPS de Foundry "
+            "*.openai.azure.com o *.services.ai.azure.com, sin parámetros, "
+            "con la raíz o una ruta /openai/v1 compatible."
         )
     return f"https://{host}/openai/v1/chat/completions", deployment, key
 

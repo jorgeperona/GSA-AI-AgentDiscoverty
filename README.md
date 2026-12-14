@@ -1,34 +1,29 @@
-# AI agent discovery con Global Secure Access
+# Demo de AI agent discovery con Global Secure Access
 
-Artículo web y agente local de demostración para explorar AI agent discovery en Microsoft Entra Global Secure Access.
+Esta demo muestra cómo investigar el tráfico de un agente de IA local mediante Microsoft Entra Global Secure Access (GSA), sin requerir una licencia de Microsoft Defender for Endpoint. El escenario utiliza una VM Windows 11 y un agente personalizado que llama a GPT-4o en Microsoft Foundry.
 
-## Ver el artículo
+El objetivo es relacionar el tráfico observado con el usuario, el dispositivo, los destinos y las transacciones de red. AI agent discovery y, en particular, la detección de tráfico agéntico no clasificado están en **preview**. Sin Defender for Endpoint, esta demo no pretende mostrar la identificación de un agente local conocido por nombre ni su inventario en Defender.
 
-Abre `index.html` en el navegador o ejecuta en la raíz:
+## Contenido de la demo
 
-```bash
-python3 -m http.server 8000
-```
+1. Preparar un usuario y una VM Windows 11 de prueba.
+2. Configurar el perfil de Internet Access y la inspección TLS para el grupo piloto.
+3. Generar actividad con el [agente local de ejemplo](demo/agent.py), que envía una solicitud sintética a Foundry.
+4. Investigar el tráfico en los registros de GSA y, si la preview lo clasifica, en la vista de agentes descubiertos.
 
-Visita `http://localhost:8000/`. El sitio es estático y no requiere compilación.
-El selector de la cabecera permite elegir entre tema claro y oscuro; inicialmente utiliza la preferencia del sistema y recuerda la elección en el navegador.
+## Guías
 
-## Publicar en GitHub Pages
+- [Configurar GSA y revisar los agentes detectados](doc/gsa.md).
+- [Activar la inspección TLS paso a paso](doc/tls-inspection.md).
+- [Configurar una prompt policy para el piloto](doc/prompt-policy.md).
+- [Configurar y ejecutar el agente en la VM](doc/vm-agent-setup.md).
+- [Descripción del escenario y referencias de Foundry](doc/foundry.md).
+- [Artículo web de la demo](index.html). En GitHub, el enlace muestra el código HTML; para verlo renderizado, hay que abrirlo en un navegador o acceder a una publicación web si está disponible.
 
-1. Integra los archivos en la rama que quieras publicar.
-2. En **Settings > Pages**, selecciona **Deploy from a branch** y elige esa rama y la carpeta **/(root)**.
-3. Guarda los cambios y espera a que GitHub muestre la dirección publicada. También puedes usar un flujo de publicación de Pages ya existente.
+El artículo incluye un espacio reservado para un vídeo centrado en la configuración de GSA y la detección. La preparación de la VM y el despliegue de los agentes quedan fuera del vídeo.
 
-La publicación y la configuración del repositorio son acciones independientes de estos archivos. El espacio de vídeo en `index.html` es un marcador: sustitúyelo por el enlace o reproductor cuando hayas grabado y publicado el vídeo.
+## Seguridad y alcance
 
-## Agente de prueba
+Usar únicamente datos sintéticos y limitar el piloto a usuarios y dispositivos de prueba. La inspección TLS puede exponer contenido y afectar conexiones, por lo que se deben revisar las exclusiones y documentar los cambios para revertirlos.
 
-El agente está en [`demo/agent.py`](demo/agent.py) y solo necesita Python 3.10 o posterior. El artículo contiene la preparación de Foundry, las instrucciones para Windows, el guion, las limitaciones y la limpieza. Usa exclusivamente datos sintéticos.
-
-Para ejecutar las pruebas locales:
-
-```bash
-python3 -m unittest discover -s tests -v
-```
-
-La ejecución de las pruebas no valida los servicios de Azure ni confirma que GSA detecte el agente.
+Una respuesta del modelo no demuestra por sí sola que GSA haya adquirido, inspeccionado o clasificado el tráfico. Verificar cada etapa por separado. La detección no clasificada es una capacidad en preview y su aparición no está garantizada.
